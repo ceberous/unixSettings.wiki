@@ -7,7 +7,7 @@
 
 # Setup
 
-### Rented VPS
+## Rented VPS
 1. [https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-16-04](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-16-04)
 
 2. Create a new user for the Windows Computer
@@ -15,9 +15,40 @@
 4. Generate and Install ssh keys on each devices associated user
 5. `sudo pkill -U username` will force the clients autossh deamon to reset
 
-### Windows Computer
+## Windows Computer
+
+### Cygwin
 1. Install cygwin [https://www.cygwin.com/install.html](https://www.cygwin.com/install.html)
-2. From: [https://gist.github.com/roxlu/5038729](https://gist.github.com/roxlu/5038729)
+2. [Configure cygwin](https://github.com/ceberous/unixSettings/wiki/Cygwin-Install-Procedure-From:-https:--gist.github.com-roxlu-5038729)
+3. [https://guysherman.com/2013/11/02/my-ultimate-cygwin-setup/](https://guysherman.com/2013/11/02/my-ultimate-cygwin-setup/)
+4. Re-Run Cygwin installer if necessary to install autossh , nano
+5. Generate an ssh keypair on the main cygwin user and install it to  on the associated Rented VPS user's _authorized_hosts_ file
+5. Optional: [https://github.com/transcode-open/apt-cyg](https://github.com/transcode-open/apt-cyg)
+6. Misc: [https://stackoverflow.com/questions/4090301/root-user-sudo-equivalent-in-cygwin](https://stackoverflow.com/questions/4090301/root-user-sudo-equivalent-in-cygwin)
+7. From Inside cygwin shell: `cygstart.exe C:/Windows/System32/calc.exe`
 
+### NoMachine
+1. Install [https://www.nomachine.com/download](https://www.nomachine.com/download)
+2. Configure [https://forums.nomachine.com/topic/how-can-i-disable-system-tray-notifications](https://forums.nomachine.com/topic/how-can-i-disable-system-tray-notifications)
 
-### Your Computer
+### Create Utility Batch Scripts and Service
+1. Load the cygwin shell and create a bash script start_remote_port_forward_to_mitm_rented_vps.sh
+
+```
+#!/usr/bin/bash
+
+# For Default NoMachine
+autossh -M $SOME_EPHEMERAL_MONITOR_PORT -f -N -R $SOME_EPHEMERAL_PORT:localhost:4000 $RENTED_VPS_WINDOWS_USER@$RENTED_VPS_IP \
+-o ServerAliveInterval=60 -o ServerAliveCountMax=3 -o IdentitiesOnly=yes \
+-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR \
+-i /home/$CYGWIN_MAIN_USER/$SSH_PRIVATE_KEY
+
+# Optional: For Remote SSH Login
+autossh -M $SOME_EPHEMERAL_MONITOR_PORT -f -N -R $SOME_EPHEMERAL_PORT:localhost:22 $RENTED_VPS_WINDOWS_USER@$RENTED_VPS_IP \
+-o ServerAliveInterval=60 -o ServerAliveCountMax=3 -o IdentitiesOnly=yes \
+-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR \
+-i /home/$CYGWIN_MAIN_USER/$SSH_PRIVATE_KEY
+
+```
+
+## Your Computer
