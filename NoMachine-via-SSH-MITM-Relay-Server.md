@@ -5,9 +5,7 @@
 2. Windows Computer you wish to remotely control
 3. Your Computer you wish to control the Windows Computer From
 
-# Setup
-
-## Rented VPS
+# Setup - Rented VPS
 1. [https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-16-04](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-16-04)
 
 2. Create a new user for the Windows Computer
@@ -16,7 +14,7 @@
 5. `sudo pkill -U username` will force the clients autossh deamon to reset
 6. If setup, `ssh $WINDOWS_USER@localhost -p $REMOTELY_BINDED_PORT` will login to the forwarded cygwin openssh shell
 
-## Windows Computer
+# Setup - Windows Computer
 
 ### Cygwin
 1. Install cygwin [https://www.cygwin.com/install.html](https://www.cygwin.com/install.html)
@@ -61,7 +59,7 @@ fi
 4. Select the C:\cygwin64\start_remote_port_forward_to_mitm_rented_vps.bat file
 
 
-## Your Computer
+# Setup - Your Computer
 
 1. Make Connivence Script that Binds Locally to the same 4000-default-NoMachine-port bound to the Rented VPS MITM Server that is Remotely Bound from the Windows Computer.
 
