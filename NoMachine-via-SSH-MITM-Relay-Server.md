@@ -14,6 +14,7 @@
 3. Create another new user for Your Computer
 4. Generate and Install ssh keys on each devices associated user
 5. `sudo pkill -U username` will force the clients autossh deamon to reset
+6. If setup, `ssh $WINDOWS_USER@localhost -p $REMOTELY_BINDED_PORT` will login to the forwarded cygwin openssh shell
 
 ## Windows Computer
 
@@ -42,13 +43,13 @@ c=1;
 if [ "$b" -eq "$c" ];
 then
 # For Default NoMachine
-/usr/bin/autossh -M $SOME_EPHEMERAL_MONITOR_PORT -f -N -R $SOME_EPHEMERAL_PORT:localhost:4000 $RENTED_VPS_WINDOWS_USER@$RENTED_VPS_IP \
+/usr/bin/autossh -M $SOME_EPHEMERAL_REMOTE_MONITOR_PORT -f -N -R $SOME_EPHEMERAL_REMOTE_ePORT:localhost:4000 $RENTED_VPS_WINDOWS_USER@$RENTED_VPS_IP \
 -o ServerAliveInterval=60 -o ServerAliveCountMax=3 -o IdentitiesOnly=yes \
 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR \
 -i /home/$CYGWIN_MAIN_USER/$SSH_PRIVATE_KEY
 
 # Optional: For Remote SSH Login
-/usr/bin/autossh -M $SOME_EPHEMERAL_MONITOR_PORT -f -N -R $SOME_EPHEMERAL_PORT:localhost:22 $RENTED_VPS_WINDOWS_USER@$RENTED_VPS_IP \
+/usr/bin/autossh -M $SOME_EPHEMERAL_REMOTE_MONITOR_PORT -f -N -R $SOME_EPHEMERAL_REMOTE_PORT:localhost:22 $RENTED_VPS_WINDOWS_USER@$RENTED_VPS_IP \
 -o ServerAliveInterval=60 -o ServerAliveCountMax=3 -o IdentitiesOnly=yes \
 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR \
 -i /home/$CYGWIN_MAIN_USER/$SSH_PRIVATE_KEY
@@ -61,3 +62,14 @@ fi
 
 
 ## Your Computer
+
+1. Make Connivence Script that Binds Locally to the same 4000-default-NoMachine-port bound to the Rented VPS MITM Server that is Remotely Bound from the Windows Computer.
+
+`sudo nano /usr/local/bin/bind_to_mitm_rented_vps_windows_nomachine_port`
+
+```
+#!/bin/bash
+ssh -N -f -L $SOME_EPHEMERAL_LOCAL_PORT:localhost:$SOME_EPHEMERAL_REMOTE_PORT:localhost $RENTED_MITM_VPS_USER@$RENTED_MITM_VPS_IP -o ServerAliveInterval=60 -o ServerAliveCountMax=3 -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -i /Users/$YOUR_COMPUTER_USER/.ssh/$RENTED_MITM_VPS_PRIVATE_KEY
+```
+
+2. Now you can create a new normal NoMachine Connection but use $SOME_EPHEMERAL_LOCAL_PORT
