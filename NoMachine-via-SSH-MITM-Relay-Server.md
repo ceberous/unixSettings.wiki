@@ -32,23 +32,32 @@
 2. Configure [https://forums.nomachine.com/topic/how-can-i-disable-system-tray-notifications](https://forums.nomachine.com/topic/how-can-i-disable-system-tray-notifications)
 
 ### Create Utility Batch Scripts and Service
-1. Load the cygwin shell and create a bash script start_remote_port_forward_to_mitm_rented_vps.sh
-
+1. Load the cygwin shell and create a bash script **start_remote_port_forward_to_mitm_rented_vps.sh** one the home dirctory
+( I don't know why, but this always true equality check was the first way found to get autossh to run with -f flag from inside bash script )
+ 
 ```
 #!/usr/bin/bash
-
+b=1;
+c=1;
+if [ "$b" -eq "$c" ];
+then
 # For Default NoMachine
-autossh -M $SOME_EPHEMERAL_MONITOR_PORT -f -N -R $SOME_EPHEMERAL_PORT:localhost:4000 $RENTED_VPS_WINDOWS_USER@$RENTED_VPS_IP \
+/usr/bin/autossh -M $SOME_EPHEMERAL_MONITOR_PORT -f -N -R $SOME_EPHEMERAL_PORT:localhost:4000 $RENTED_VPS_WINDOWS_USER@$RENTED_VPS_IP \
 -o ServerAliveInterval=60 -o ServerAliveCountMax=3 -o IdentitiesOnly=yes \
 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR \
 -i /home/$CYGWIN_MAIN_USER/$SSH_PRIVATE_KEY
 
 # Optional: For Remote SSH Login
-autossh -M $SOME_EPHEMERAL_MONITOR_PORT -f -N -R $SOME_EPHEMERAL_PORT:localhost:22 $RENTED_VPS_WINDOWS_USER@$RENTED_VPS_IP \
+/usr/bin/autossh -M $SOME_EPHEMERAL_MONITOR_PORT -f -N -R $SOME_EPHEMERAL_PORT:localhost:22 $RENTED_VPS_WINDOWS_USER@$RENTED_VPS_IP \
 -o ServerAliveInterval=60 -o ServerAliveCountMax=3 -o IdentitiesOnly=yes \
 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR \
 -i /home/$CYGWIN_MAIN_USER/$SSH_PRIVATE_KEY
-
+fi
 ```
+2. Create a Batch File `C:\cygwin64\start_remote_port_forward_to_mitm_rented_vps.bat` that will called from a windows service started at each reboot
+2. Download Service Manager to C:\cygwin64\nssm.exe: [https://nssm.cc/download](https://nssm.cc/download)
+3. Load Regular Administrative Command Prompt and run `nssm.exe install AutoSSH-MITM-VPS`
+4. Select the C:\cygwin64\start_remote_port_forward_to_mitm_rented_vps.bat file
+
 
 ## Your Computer
