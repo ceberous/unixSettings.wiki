@@ -73,3 +73,4 @@ ssh -N -f -L $SOME_EPHEMERAL_LOCAL_PORT:localhost:$SOME_EPHEMERAL_REMOTE_PORT:lo
 ```
 
 2. Now you can create a new normal NoMachine Connection but use $SOME_EPHEMERAL_LOCAL_PORT
+3. [https://4loc.wordpress.com/2012/11/30/local-vs-remote-port-forwarding/](https://4loc.wordpress.com/2012/11/30/local-vs-remote-port-forwarding/)
